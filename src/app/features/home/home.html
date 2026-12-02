@@ -1,0 +1,67 @@
+<section class="home-page">
+  <div class="hero">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> SUA PRÓXIMA DISPUTA COMEÇA AQUI</p>
+    <h1>Pequenos jogos,<br /><span>grandes disputas.</span></h1>
+    <p class="hero-copy">
+      Clássicos para reunir todo mundo em volta da tela. Escolha um jogo, chame alguém e divirta-se.
+    </p>
+    <a class="scroll-cue" href="#jogos">
+      <span class="scroll-cue-icon" aria-hidden="true">↓</span>
+      ESCOLHA SEU JOGO
+    </a>
+  </div>
+
+  <section class="games-section" id="jogos" aria-labelledby="games-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">A COLEÇÃO</p>
+        <h2 id="games-title">Qual vai ser?</h2>
+      </div>
+      <p class="games-count"><span>0{{ games.length }}</span> jogos na coleção</p>
+    </div>
+
+    <div class="game-grid">
+      @for (game of games; track game.id) {
+        <article class="game-card" [class.coming-soon]="!game.route">
+          <div class="game-art" [class]="'game-art game-art-' + game.id" aria-hidden="true">
+            @if (game.id === 'tic-tac-toe') {
+              <span class="tic-symbol symbol-x">×</span>
+              <span class="tic-symbol symbol-o">○</span>
+              <span class="tic-symbol symbol-o second-o">○</span>
+            } @else if (game.id === 'chess') {
+              <span class="chess-symbol">{{ game.icon }}</span>
+            } @else {
+              <span class="checker checker-one"></span>
+              <span class="checker checker-two"></span>
+              <span class="checker checker-three"></span>
+              <span class="checker checker-four"></span>
+              <span class="checker checker-five"></span>
+            }
+            @if (!game.route) {
+              <span class="soon-pill">EM BREVE</span>
+            } @else {
+              <span class="ready-pill">DISPONÍVEL</span>
+            }
+          </div>
+          <div class="game-info">
+            <p class="game-category">{{ game.category }}</p>
+            <h3>{{ game.name }}</h3>
+            <p class="game-description">{{ game.description }}</p>
+            @if (game.route) {
+              <a class="game-link" [routerLink]="game.route">
+                Jogar agora <span aria-hidden="true">↗</span>
+              </a>
+            } @else {
+              <span class="game-coming-label">Chegando em breve</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <aside class="friendly-note">
+    <span class="note-icon" aria-hidden="true">✳</span>
+    <p><strong>Jogo bom é jogo compartilhado.</strong> Mais clássicos estão chegando por aqui.</p>
+  </aside>
+</section>
