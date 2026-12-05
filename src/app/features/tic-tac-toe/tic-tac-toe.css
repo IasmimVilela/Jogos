@@ -1,144 +1,25 @@
-.game-page {
-  width: min(1000px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 38px 0 76px;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--muted);
-  font-size: 0.79rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.back-link:hover {
-  color: var(--accent);
-}
-
-.back-link span {
-  font-size: 1.1rem;
-}
-
-.game-layout {
-  display: grid;
-  grid-template-columns: minmax(250px, 0.85fr) minmax(380px, 1fr);
-  align-items: center;
-  gap: clamp(40px, 8vw, 110px);
-  max-width: 850px;
-  margin: 70px auto 0;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
-  color: var(--accent);
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 4px #f8eddf;
-}
-
-.game-intro h1 {
-  margin: 0 0 16px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(3.6rem, 6vw, 5rem);
-  font-weight: 600;
-  letter-spacing: -0.08em;
-  line-height: 0.95;
-}
-
-.game-intro h1 span {
-  color: var(--accent);
-}
-
-.intro-copy {
-  max-width: 330px;
-  margin-bottom: 32px;
-  color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.7;
-}
-
-.player-guide {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.player-chip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.player-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: white;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.8rem;
-}
-
-.mark-x {
-  color: var(--accent);
-}
-
-.mark-o {
-  color: var(--orange);
-}
-
-.player-chip strong,
-.player-chip small {
-  display: block;
-}
-
-.player-chip strong {
-  margin-bottom: 2px;
-  font-size: 0.79rem;
-}
-
-.player-chip small {
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-
 .game-panel {
-  padding: clamp(20px, 4vw, 34px);
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 26px);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 20px;
   background: white;
-  box-shadow: 0 20px 60px #2934220d;
+  box-shadow: 0 16px 48px #2934220a;
 }
 
 .game-status {
   display: flex;
-  min-height: 30px;
+  min-height: 28px;
   align-items: center;
   gap: 9px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .game-status p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
 .game-status strong {
@@ -148,6 +29,7 @@
 .status-indicator {
   width: 8px;
   height: 8px;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: var(--orange);
   box-shadow: 0 0 0 4px #f8eddf;
@@ -209,19 +91,18 @@
 .reset-button {
   display: flex;
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--accent);
   color: white;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  transition: background 160ms ease;
 }
 
 .reset-button:hover {
@@ -232,32 +113,8 @@
   font-size: 1.05rem;
 }
 
-@media (max-width: 720px) {
-  .game-page {
-    width: min(100% - 32px, 500px);
-    padding-top: 26px;
-  }
-
-  .game-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    margin-top: 42px;
-  }
-
-  .game-intro h1 {
-    font-size: 3.8rem;
-  }
-
-  .intro-copy {
-    margin-bottom: 18px;
-  }
-
-  .player-guide {
-    flex-direction: row;
-    gap: 20px;
-  }
-
+@media (max-width: 600px) {
   .game-panel {
-    padding: 20px;
+    padding: 12px;
   }
 }

@@ -1,0 +1,113 @@
+<section class="game-page">
+  <div class="game-layout">
+    <app-game-menu />
+
+    <main class="game-main minesweeper-main">
+      <section class="minesweeper-game" aria-label="Tabuleiro de Campo Minado">
+        <div class="minesweeper-toolbar">
+          <div class="mine-counter" aria-label="Minas restantes">
+            <span aria-hidden="true">✹</span>
+            <strong>{{ remainingMines() }}</strong>
+          </div>
+          <span class="difficulty-label">INICIANTE · 9 × 9</span>
+          <div
+            class="game-face"
+            [class.face-won]="game().status === 'won'"
+            [class.face-lost]="game().status === 'lost'"
+            aria-hidden="true"
+          >
+            {{ game().status === 'won' ? '😎' : game().status === 'lost' ? '😵' : '🙂' }}
+          </div>
+        </div>
+
+        <div
+          class="minefield"
+          [class.game-over]="game().status !== 'playing'"
+          [class.flag-mode]="actionMode() === 'flag'"
+          role="group"
+          aria-label="Campo 9 por 9"
+        >
+          @for (row of game().cells; track $index) {
+            @for (cell of row; track cell.column) {
+              <button
+                class="mine-cell"
+                [class.revealed-cell]="cell.revealed"
+                [class.flagged-cell]="cell.flagged"
+                [class.mine-cell-hit]="
+                  game().explodedCell?.row === cell.row &&
+                  game().explodedCell?.column === cell.column
+                "
+                [class.has-mine]="
+                  cell.hasMine && (cell.revealed || game().status !== 'playing')
+                "
+                [class.number-one]="cell.revealed && cell.adjacentMines === 1"
+                [class.number-two]="cell.revealed && cell.adjacentMines === 2"
+                [class.number-three]="cell.revealed && cell.adjacentMines === 3"
+                [class.number-many]="cell.revealed && cell.adjacentMines > 3"
+                [disabled]="game().status !== 'playing' || cell.revealed"
+                [attr.aria-label]="cellLabel(cell)"
+                (click)="selectCell(cell)"
+                (contextmenu)="flagCell($event, cell)"
+              >
+                @if (cell.flagged) {
+                  <span class="cell-flag" aria-hidden="true">⚑</span>
+                } @else if (cell.hasMine && (cell.revealed || game().status !== 'playing')) {
+                  <span class="cell-mine" aria-hidden="true">✹</span>
+                } @else if (cell.revealed && cell.adjacentMines > 0) {
+                  {{ cell.adjacentMines }}
+                }
+              </button>
+            }
+          }
+        </div>
+      </section>
+    </main>
+
+    <aside class="rules-card">
+      <div class="rules-header">
+        <span class="rules-icon" aria-hidden="true">✹</span>
+        <div>
+          <p class="rules-game-title">CAMPO MINADO · 1 JOGADOR</p>
+          <h2>Como jogar</h2>
+        </div>
+      </div>
+
+      <div class="mine-status" aria-live="polite">
+        <span class="status-indicator" [class.status-won]="game().status === 'won'" [class.status-lost]="game().status === 'lost'"></span>
+        <p>{{ statusMessage() }}</p>
+      </div>
+
+      <div class="action-modes" aria-label="Ação ao tocar em uma casa">
+        <button
+          type="button"
+          [class.active-mode]="actionMode() === 'reveal'"
+          [attr.aria-pressed]="actionMode() === 'reveal'"
+          (click)="setActionMode('reveal')"
+        >
+          Abrir
+        </button>
+        <button
+          type="button"
+          [class.active-mode]="actionMode() === 'flag'"
+          [attr.aria-pressed]="actionMode() === 'flag'"
+          (click)="setActionMode('flag')"
+        >
+          Marcar ⚑
+        </button>
+      </div>
+
+      <button class="reset-button" type="button" (click)="startNewGame()">
+        <span aria-hidden="true">↻</span>
+        Nova partida
+      </button>
+
+      <ul>
+        <li>Abra as casas para descobrir onde estão as minas.</li>
+        <li>Os números indicam quantas minas existem nas casas vizinhas.</li>
+        <li>Use “Marcar” ou clique com o botão direito para colocar uma bandeira.</li>
+        <li>Abra todas as casas seguras para vencer.</li>
+      </ul>
+      <p class="turn-hint">Sua primeira abertura é sempre segura e revela uma área inicial.</p>
+    </aside>
+  </div>
+</section>

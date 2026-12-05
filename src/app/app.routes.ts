@@ -12,5 +12,27 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/tic-tac-toe/tic-tac-toe').then((module) => module.TicTacToe),
   },
+  {
+    path: 'damas',
+    title: 'Damas — Jogaí',
+    loadComponent: () => import('./features/checkers/checkers').then((module) => module.Checkers),
+  },
+  {
+    path: 'xadrez',
+    title: 'Xadrez — Jogaí',
+    loadComponent: () => import('./features/chess/chess').then((module) => module.ChessGame),
+  },
+  {
+    path: 'paciencia',
+    title: 'Paciência — Jogaí',
+    loadComponent: () =>
+      import('./features/solitaire/solitaire').then((module) => module.Solitaire),
+  },
+  {
+    path: 'campo-minado',
+    title: 'Campo Minado — Jogaí',
+    loadComponent: () =>
+      import('./features/minesweeper/minesweeper').then((module) => module.Minesweeper),
+  },
   { path: '**', redirectTo: '' },
 ];

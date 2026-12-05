@@ -1,58 +1,60 @@
 <section class="game-page">
-  <a class="back-link" routerLink="/">
-    <span aria-hidden="true">←</span> Voltar para os jogos
-  </a>
-
   <div class="game-layout">
-    <div class="game-intro">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> CLÁSSICO DE TODAS AS GERAÇÕES</p>
-      <h1>Jogo da<br /><span>velha.</span></h1>
-      <p class="intro-copy">Acerte três símbolos em linha antes do seu oponente. Simples assim.</p>
-      <div class="player-guide">
-        <div class="player-chip">
-          <span class="player-mark mark-x">×</span>
-          <span><strong>Jogador 1</strong><small>Joga com X</small></span>
+    <app-game-menu />
+
+    <main class="game-main">
+      <section class="game-panel" aria-label="Partida de jogo da velha">
+        <div class="board" role="group" aria-label="Tabuleiro do jogo da velha">
+          @for (cell of board(); track $index) {
+            <button
+              class="board-cell"
+              [class.cell-x]="cell === 'X'"
+              [class.cell-o]="cell === 'O'"
+              [disabled]="cell !== null || isFinished()"
+              [attr.aria-label]="'Casa ' + ($index + 1) + (cell ? ': ' + cell : ': vazia')"
+              (click)="play($index)"
+            >
+              {{ cell === 'X' ? '×' : cell === 'O' ? '○' : '' }}
+            </button>
+          }
         </div>
-        <div class="player-chip">
-          <span class="player-mark mark-o">○</span>
-          <span><strong>Jogador 2</strong><small>Joga com O</small></span>
+      </section>
+    </main>
+
+    <aside class="rules-card">
+      <div class="rules-header">
+        <span class="rules-icon" aria-hidden="true">✳</span>
+        <div>
+          <p class="rules-game-title">JOGO DA VELHA</p>
+          <h2>Como jogar</h2>
         </div>
       </div>
-    </div>
-
-    <div class="game-panel">
       <div class="game-status" aria-live="polite">
         @if (winner(); as winningMark) {
           <span class="status-indicator won"></span>
-          <p><strong>{{ winningMark }} venceu!</strong> Boa jogada.</p>
+          <p>
+            <strong>{{ winningMark }} venceu!</strong> Boa jogada.
+          </p>
         } @else if (isDraw()) {
           <span class="status-indicator draw"></span>
           <p><strong>Deu velha!</strong> Que disputa equilibrada.</p>
         } @else {
           <span class="status-indicator"></span>
-          <p>Vez de <strong>jogar com {{ currentPlayer() }}</strong></p>
+          <p>
+            Vez de <strong>jogar com {{ currentPlayer() }}</strong>
+          </p>
         }
       </div>
-
-      <div class="board" role="group" aria-label="Tabuleiro do jogo da velha">
-        @for (cell of board(); track $index) {
-          <button
-            class="board-cell"
-            [class.cell-x]="cell === 'X'"
-            [class.cell-o]="cell === 'O'"
-            [disabled]="cell !== null || isFinished()"
-            [attr.aria-label]="'Casa ' + ($index + 1) + (cell ? ': ' + cell : ': vazia')"
-            (click)="play($index)"
-          >
-            {{ cell === 'X' ? '×' : cell === 'O' ? '○' : '' }}
-          </button>
-        }
-      </div>
-
       <button class="reset-button" type="button" (click)="reset()">
         <span aria-hidden="true">↻</span>
         Nova partida
       </button>
-    </div>
+      <ul>
+        <li>Os jogadores se alternam colocando X e O em uma casa vazia.</li>
+        <li>Alinhe três símbolos na horizontal, vertical ou diagonal para vencer.</li>
+        <li>Se o tabuleiro encher sem uma linha completa, a partida termina empatada.</li>
+      </ul>
+      <p class="turn-hint">Dica: pense no seu próximo lance e também no do oponente.</p>
+    </aside>
   </div>
 </section>

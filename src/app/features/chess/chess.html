@@ -1,0 +1,79 @@
+<section class="game-page">
+  <div class="game-layout">
+    <app-game-menu />
+
+    <main class="game-main">
+      <section class="board-panel" aria-label="Partida de xadrez">
+        <div class="board" role="group" aria-label="Tabuleiro de xadrez">
+          @for (square of squares(); track square.index) {
+            <button
+              class="square"
+              [class.light-square]="!isDarkSquare(square)"
+              [class.dark-square]="isDarkSquare(square)"
+              [class.selected]="selected() === square.name"
+              [class.legal-destination]="isLegalDestination(square)"
+              [class.capture-destination]="isLegalDestination(square) && square.piece !== null"
+              [class.last-move]="isLastMove(square)"
+              [class.checked-king]="isCheckedKing(square)"
+              [disabled]="gameOver() || promotion() !== null"
+              [attr.aria-label]="squareLabel(square)"
+              [attr.data-square]="square.name"
+              (click)="selectSquare(square)"
+            >
+              @if (square.piece) {
+                <span
+                  class="piece"
+                  [class.white-piece]="square.piece.color === 'w'"
+                  [class.black-piece]="square.piece.color === 'b'"
+                >
+                  {{ pieceSymbol(square.piece) }}
+                </span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+    </main>
+
+    <aside class="rules-card">
+      <div class="rules-header">
+        <span class="rules-icon" aria-hidden="true">✳</span>
+        <div>
+          <p class="rules-game-title">XADREZ</p>
+          <h2>Como jogar</h2>
+        </div>
+      </div>
+
+      <div class="game-status" aria-live="polite">
+        <span class="status-indicator" [class.won]="gameOver()" [class.capture]="inCheck()"></span>
+        <p>{{ status() }}</p>
+      </div>
+
+      @if (promotion(); as pendingPromotion) {
+        <section class="promotion-picker" aria-label="Escolha a peça para promoção">
+          <p>Escolha a peça da promoção:</p>
+          <div class="promotion-options">
+            @for (option of promotionOptions; track option.type) {
+              <button type="button" (click)="choosePromotion(option.type)">
+                <span>{{ pieceSymbol({ color: pendingPromotion.color, type: option.type }) }}</span>
+                {{ option.name }}
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <button class="reset-button" type="button" (click)="reset()">
+        <span aria-hidden="true">↻</span>
+        Nova partida
+      </button>
+
+      <ul>
+        <li>Selecione uma peça sua e depois uma casa destacada para movê-la.</li>
+        <li>O objetivo é dar xeque-mate no rei adversário.</li>
+        <li>Roque, en passant, empate e promoção seguem as regras do xadrez.</li>
+      </ul>
+      <p class="turn-hint">O tabuleiro mostra os movimentos legais da peça selecionada.</p>
+    </aside>
+  </div>
+</section>

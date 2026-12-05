@@ -1,0 +1,56 @@
+<aside class="menu-card" aria-label="Menu de jogos">
+  <p class="menu-label">MENU</p>
+  <nav class="menu-links">
+    <a
+      class="menu-link"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >
+      <span aria-hidden="true">⌂</span>
+      Todos os jogos
+    </a>
+    <a
+      class="menu-link"
+      routerLink="/jogo-da-velha"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+    >
+      <span aria-hidden="true">×</span>
+      Jogo da velha
+    </a>
+    <a class="menu-link" routerLink="/damas" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span aria-hidden="true">●</span>
+      Damas
+    </a>
+    <a
+      class="menu-link"
+      routerLink="/xadrez"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+    >
+      <span aria-hidden="true">♞</span>
+      Xadrez
+    </a>
+    <a
+      class="menu-link"
+      routerLink="/paciencia"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+    >
+      <span aria-hidden="true">♠</span>
+      Paciência
+    </a>
+    <a
+      class="menu-link"
+      routerLink="/campo-minado"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+    >
+      <span aria-hidden="true">✹</span>
+      Campo Minado
+    </a>
+  </nav>
+  <p class="menu-note">Escolha um jogo para curtir sozinho ou compartilhar a disputa.</p>
+</aside>

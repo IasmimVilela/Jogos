@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { GameMenu } from '../../shared/game-menu/game-menu';
 
 type Mark = 'X' | 'O';
 
@@ -15,7 +15,7 @@ const WINNING_LINES = [
 ];
 
 @Component({
-  imports: [RouterLink],
+  imports: [GameMenu],
   selector: 'app-tic-tac-toe',
   styleUrl: './tic-tac-toe.css',
   templateUrl: './tic-tac-toe.html',
@@ -26,7 +26,9 @@ export class TicTacToe {
   protected readonly winner = computed(() => {
     const cells = this.board();
     const line = WINNING_LINES.find(([first, second, third]) => {
-      return cells[first] !== null && cells[first] === cells[second] && cells[first] === cells[third];
+      return (
+        cells[first] !== null && cells[first] === cells[second] && cells[first] === cells[third]
+      );
     });
 
     return line ? cells[line[0]] : null;

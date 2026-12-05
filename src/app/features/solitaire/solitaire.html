@@ -1,0 +1,138 @@
+<section class="game-page">
+  <div class="game-layout">
+    <app-game-menu />
+
+    <main class="game-main">
+      <section class="solitaire-board" aria-label="Tabuleiro de Paciência">
+        <div class="top-piles">
+          <button
+            class="card-slot stock-pile"
+            type="button"
+            [disabled]="won() || (game().stock.length === 0 && game().waste.length === 0)"
+            [attr.aria-label]="
+              game().stock.length > 0
+                ? 'Comprar carta. ' + game().stock.length + ' cartas no monte.'
+                : 'Reciclar monte de compra'
+            "
+            (click)="draw()"
+          >
+            @if (game().stock.length > 0) {
+              <span class="card-back" aria-hidden="true">✳</span>
+            } @else {
+              <span class="empty-pile recycle-pile" aria-hidden="true">↻</span>
+            }
+          </button>
+
+          <div class="card-slot waste-pile">
+            @if (topCard(game().waste); as card) {
+              <button
+                class="playing-card"
+                [class.red-card]="cardColor(card) === 'red'"
+                [class.selected-card]="isSelectedWaste()"
+                [attr.aria-label]="'Selecionar ' + cardLabel(card) + ' do descarte'"
+                (click)="selectWaste()"
+              >
+                <span class="card-corner">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+                <span class="card-center">{{ cardSuitSymbol(card.suit) }}</span>
+                <span class="card-corner corner-bottom">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+              </button>
+            } @else {
+              <span class="empty-pile" aria-label="Descarte vazio"></span>
+            }
+          </div>
+
+          <span class="pile-gap" aria-hidden="true"></span>
+
+          @for (suit of foundationSuits; track suit; let index = $index) {
+            <button
+              class="card-slot foundation-pile"
+              [class.selected-pile]="isSelectedFoundation(index)"
+              [attr.aria-label]="
+                'Fundação de ' +
+                suit +
+                (topCard(game().foundations[index])
+                  ? ': ' + cardLabel(topCard(game().foundations[index])!)
+                  : ': vazia')
+              "
+              (click)="selectFoundation(index)"
+            >
+              @if (topCard(game().foundations[index]); as card) {
+                <span class="playing-card" [class.red-card]="cardColor(card) === 'red'">
+                  <span class="card-corner">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+                  <span class="card-center">{{ cardSuitSymbol(card.suit) }}</span>
+                  <span class="card-corner corner-bottom">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+                </span>
+              } @else {
+                <span class="empty-pile foundation-placeholder">{{ cardSuitSymbol(suit) }}</span>
+              }
+            </button>
+          }
+        </div>
+
+        <div class="tableau">
+          @for (column of game().tableau; track $index; let columnIndex = $index) {
+            <div class="tableau-column">
+              @if (column.length === 0) {
+                <button
+                  class="empty-pile empty-column"
+                  type="button"
+                  aria-label="Coluna vazia, mover rei para cá"
+                  (click)="moveToTableau(columnIndex)"
+                >
+                  K
+                </button>
+              }
+              @for (card of column; track card.id; let cardIndex = $index) {
+                <button
+                  class="playing-card tableau-card"
+                  [class.face-down]="!card.faceUp"
+                  [class.red-card]="card.faceUp && cardColor(card) === 'red'"
+                  [class.selected-card]="isSelectedTableauCard(columnIndex, cardIndex)"
+                  [attr.aria-label]="card.faceUp ? 'Selecionar ' + cardLabel(card) : 'Carta virada para baixo'"
+                  [attr.aria-pressed]="isSelectedTableauCard(columnIndex, cardIndex)"
+                  (click)="selectTableauCard(columnIndex, cardIndex, card)"
+                >
+                  @if (card.faceUp) {
+                    <span class="card-corner">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+                    <span class="card-center">{{ cardSuitSymbol(card.suit) }}</span>
+                    <span class="card-corner corner-bottom">{{ cardRankLabel(card.value) }}{{ cardSuitSymbol(card.suit) }}</span>
+                  } @else {
+                    <span class="back-pattern" aria-hidden="true">✳</span>
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    </main>
+
+    <aside class="rules-card">
+      <div class="rules-header">
+        <span class="rules-icon" aria-hidden="true">✳</span>
+        <div>
+          <p class="rules-game-title">PACIÊNCIA · 1 JOGADOR</p>
+          <h2>Como jogar</h2>
+        </div>
+      </div>
+
+      <div class="game-status" aria-live="polite">
+        <span class="status-indicator" [class.won]="won()"></span>
+        <p>{{ status() }}</p>
+      </div>
+
+      <button class="reset-button" type="button" (click)="newGame()">
+        <span aria-hidden="true">↻</span>
+        Nova partida
+      </button>
+
+      <ul>
+        <li>Monte quatro fundações do Ás ao Rei, uma para cada naipe.</li>
+        <li>Nas colunas, organize em ordem decrescente alternando as cores.</li>
+        <li>Toque no monte para comprar uma carta; toque nela e depois no destino.</li>
+        <li>Somente Reis podem ocupar uma coluna vazia.</li>
+      </ul>
+      <p class="turn-hint">O objetivo é levar todas as 52 cartas para as fundações.</p>
+    </aside>
+  </div>
+</section>

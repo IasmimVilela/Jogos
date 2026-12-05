@@ -1,0 +1,240 @@
+.minesweeper-main {
+  display: flex;
+  justify-content: center;
+}
+
+.minesweeper-game {
+  width: min(100%, 520px);
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #e6e9e1;
+  box-shadow: 0 16px 48px #2934220a;
+}
+
+.minesweeper-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mine-counter,
+.game-face {
+  display: flex;
+  min-width: 62px;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #d5d9d0;
+  border-radius: 8px;
+  background: #f9faf7;
+  color: #b94d42;
+}
+
+.mine-counter {
+  justify-self: start;
+  padding: 0 9px;
+}
+
+.mine-counter strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.difficulty-label {
+  color: var(--muted);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-align: center;
+}
+
+.game-face {
+  width: 38px;
+  min-width: 38px;
+  justify-self: end;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.game-face.face-won {
+  background: var(--accent-soft);
+}
+
+.game-face.face-lost {
+  background: #fbe9e6;
+}
+
+.minefield {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  aspect-ratio: 1;
+  gap: 3px;
+  padding: 5px;
+  border: 2px solid #c5c9c0;
+  border-radius: 8px;
+  background: #c5c9c0;
+}
+
+.mine-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #aeb4aa;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #fff, #dfe3dc);
+  box-shadow: inset -2px -2px 0 #c5c9c0, inset 2px 2px 0 #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: clamp(0.65rem, 2.3vw, 1.12rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mine-cell:not(:disabled):hover {
+  background: #fff;
+}
+
+.mine-cell.revealed-cell {
+  border-color: #d3d6cf;
+  background: #f4f5f1;
+  box-shadow: none;
+  cursor: default;
+}
+
+.minefield.flag-mode .mine-cell:not(:disabled) {
+  cursor: copy;
+}
+
+.number-one {
+  color: #2764b0;
+}
+
+.number-two {
+  color: #378342;
+}
+
+.number-three {
+  color: #c1433a;
+}
+
+.number-many {
+  color: #673d91;
+}
+
+.mine-cell.flagged-cell {
+  color: #bf554a;
+}
+
+.mine-cell.has-mine {
+  background: #f3d9d4;
+  color: #a9362d;
+}
+
+.mine-cell.mine-cell-hit {
+  background: #d7493d;
+  color: white;
+}
+
+.cell-flag,
+.cell-mine {
+  font-size: clamp(0.68rem, 2vw, 1rem);
+}
+
+.mine-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.mine-status p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 4px #f8eddf;
+}
+
+.status-indicator.status-won {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.status-indicator.status-lost {
+  background: #c1433a;
+  box-shadow: 0 0 0 4px #fbe9e6;
+}
+
+.action-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.action-modes button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.action-modes button.active-mode {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.reset-button {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 16px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-size: 0.73rem;
+  font-weight: 800;
+}
+
+.reset-button:hover {
+  background: var(--accent-dark);
+}
+
+@media (max-width: 600px) {
+  .minesweeper-game {
+    padding: 9px;
+    border-radius: 13px;
+  }
+
+  .minefield {
+    gap: 2px;
+    padding: 4px;
+  }
+}

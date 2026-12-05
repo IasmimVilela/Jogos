@@ -1,0 +1,87 @@
+<section class="game-page">
+  <div class="game-layout">
+    <app-game-menu />
+
+    <main class="game-main">
+      <section class="board-panel" aria-label="Partida de damas">
+        <div class="board" role="group" aria-label="Tabuleiro de damas 8 por 8">
+          @for (square of squares(); track square.index) {
+            <button
+              class="square"
+              [class.dark-square]="(square.row + square.column) % 2 === 1"
+              [class.selected]="isSelected(square)"
+              [class.legal-destination]="isLegalDestination(square)"
+              [disabled]="(square.row + square.column) % 2 === 0 || winner() !== null"
+              [attr.aria-label]="
+                'Linha ' +
+                (square.row + 1) +
+                ', coluna ' +
+                (square.column + 1) +
+                (square.piece ? ', peça ' + playerName(square.piece.side) : '')
+              "
+              (click)="selectSquare(square)"
+            >
+              @if (square.piece; as piece) {
+                <span
+                  class="piece"
+                  [class.light-piece]="piece.side === 'light'"
+                  [class.dark-piece]="piece.side === 'dark'"
+                  [class.king]="piece.king"
+                >
+                  @if (piece.king) {
+                    <span class="king-crown" aria-label="Dama">♛</span>
+                  }
+                </span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+    </main>
+
+    <aside class="rules-card">
+      <div class="rules-header">
+        <span class="rules-icon" aria-hidden="true">✳</span>
+        <div>
+          <p class="rules-game-title">JOGO DE DAMAS</p>
+          <h2>Como jogar</h2>
+        </div>
+      </div>
+      <div class="game-status" aria-live="polite">
+        @if (winner(); as winningSide) {
+          <span class="status-indicator won"></span>
+          <p>
+            <strong>Peças {{ playerName(winningSide) }} venceram!</strong>
+          </p>
+        } @else if (forcedPiece()) {
+          <span class="status-indicator capture"></span>
+          <p>Você capturou! <strong>Continue com a mesma peça.</strong></p>
+        } @else {
+          <span class="status-indicator"></span>
+          <p>
+            Vez das peças <strong>{{ playerName(currentPlayer()) }}</strong>
+          </p>
+        }
+      </div>
+      <button class="reset-button" type="button" (click)="reset()">
+        <span aria-hidden="true">↻</span>
+        Nova partida
+      </button>
+      <div class="piece-counts" aria-label="Peças restantes">
+        <span
+          ><i class="count-piece light-count"></i> Claras <strong>{{ lightPieces() }}</strong></span
+        >
+        <span
+          ><i class="count-piece dark-count"></i> Escuras <strong>{{ darkPieces() }}</strong></span
+        >
+      </div>
+      <ul>
+        <li>Toque em uma peça para selecioná-la e depois escolha a casa de destino.</li>
+        <li>As peças comuns avançam na diagonal; as damas podem se mover por várias casas.</li>
+        <li>Capturas são obrigatórias e, quando possível, devem continuar com a mesma peça.</li>
+        <li>Chegue ao lado oposto para transformar sua peça em dama.</li>
+      </ul>
+      <p class="turn-hint">Dica: os círculos indicam os movimentos disponíveis.</p>
+    </aside>
+  </div>
+</section>
